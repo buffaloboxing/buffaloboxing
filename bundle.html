@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>套装方案汇总 · BUFFALO BOXING</title>
+<title>套裝方案彙總 · BUFFALO BOXING</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1a1a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' fill='%23fff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,10 +16,8 @@
   .brand-header { text-align: center; margin-bottom: 30px; padding-bottom: 24px; border-bottom: 1px solid #1a1a1a; }
   .brand-name { font-size: 20px; font-weight: 600; letter-spacing: 3px; }
   .brand-series { font-size: 11px; letter-spacing: 4px; color: #666; margin-top: 6px; text-transform: uppercase; }
-
   .page-title { font-size: 20px; font-weight: 500; margin-bottom: 10px; text-align: center; letter-spacing: 1px; }
   .page-sub { font-size: 13px; color: #999; margin-bottom: 30px; text-align: center; }
-
   .item-card { border: 1px solid #1a1a1a; border-radius: 2px; margin-bottom: 22px; overflow: hidden; }
   .item-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: #1a1a1a; color: #fff; }
   .item-head .t { font-size: 14px; letter-spacing: 2px; }
@@ -30,6 +28,7 @@
   .line .v { font-weight: 500; text-align: right; }
   .sub-title { font-size: 13px; font-weight: 600; letter-spacing: 1px; margin: 16px 0 6px; color: #333; }
   .detail { font-size: 13px; color: #333; margin: 4px 0; }
+  .detail.quote { color: #666; }
   .color-swatch { display: inline-block; width: 13px; height: 13px; border-radius: 2px; margin-right: 7px; vertical-align: middle; border: 1px solid rgba(0,0,0,.08); }
   .color-line { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; gap: 10px; }
   .item-subtotal { display: flex; justify-content: space-between; padding: 14px 18px 4px; font-size: 14px; }
@@ -37,24 +36,63 @@
   .edit-link { padding: 0 18px 16px; }
   .edit-btn { width: 100%; padding: 12px; border: 1px solid #d9d9d9; background: #fff; border-radius: 2px; cursor: pointer; font-size: 13px; letter-spacing: 2px; color: #1a1a1a; }
   .edit-btn:hover { border-color: #1a1a1a; }
-
   .notice-box { border: 1px solid #f0f0f0; background: #fafafa; border-radius: 2px; padding: 14px 16px; margin-bottom: 20px; }
   .notice-box .detail { color: #666; }
-
   .final-total { margin: 24px 0 18px; padding: 26px 22px; background: #fafafa; border: 1px solid #1a1a1a; border-radius: 2px; text-align: center; }
   .final-total .ft { font-size: 11px; color: #666; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
   .final-total .fn { font-size: 30px; font-weight: 500; }
   .final-total .fh { font-size: 12px; color: #999; margin-top: 6px; }
-
   .main-actions { display: flex; gap: 12px; }
   .act-btn { flex: 1; padding: 16px; border-radius: 2px; cursor: pointer; font-size: 14px; letter-spacing: 2px; }
   .copy-all { background: #1a1a1a; color: #fff; border: 1px solid #1a1a1a; }
   .copy-all:hover { background: #000; }
   .restart { background: #fff; color: #1a1a1a; border: 1px solid #d9d9d9; }
   .restart:hover { border-color: #1a1a1a; }
-
   .policy-note { margin-top: 22px; padding-top: 14px; border-top: 1px solid #f0f0f0; font-size: 11px; color: #9a9a9a; line-height: 1.9; letter-spacing: .2px; }
 </style>
+<style>
+  /* === BB currency + brand footer === */
+  .bb-ccy{display:flex;justify-content:center;margin:0 0 24px;}
+  .bb-ccy-btn{border:1px solid #1a1a1a;background:#fff;color:#666;padding:9px 18px;font-size:11px;letter-spacing:2px;cursor:pointer;font-family:inherit;transition:all .15s;}
+  .bb-ccy-btn:first-child{border-right:none;border-radius:2px 0 0 2px;}
+  .bb-ccy-btn:last-child{border-radius:0 2px 2px 0;}
+  .bb-ccy-btn.active{background:#1a1a1a;color:#fff;}
+  .bb-c{font-weight:500;}
+  .bb-brand-footer{text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid #1a1a1a;}
+  .bb-brand-footer .bb-slogan{font-size:10px;letter-spacing:4px;color:#666;text-transform:uppercase;}
+  .bb-brand-footer .bb-sub{font-size:8px;letter-spacing:2px;color:#bbb;margin-top:6px;text-transform:uppercase;}
+  .bb-pay-note{margin-top:18px;padding:14px 16px;border:1px solid #1a1a1a;border-radius:2px;font-size:11px;color:#666;line-height:1.9;letter-spacing:.2px;text-align:left;}
+  .bb-pay-note .bb-pay-title{font-size:10px;letter-spacing:3px;color:#1a1a1a;margin-bottom:8px;text-transform:uppercase;}
+</style>
+<script>
+(function(){
+  var RATE={twd:4.9432,hkd:1.1769};
+  var c=localStorage.getItem('bb_ccy')||'twd';
+  if(!RATE[c])c='twd';
+  window.BB_CCY=c;
+  window.bbMoney=function(cny){
+    var n=Math.round(Number(cny)*RATE[window.BB_CCY]);
+    var sym=window.BB_CCY==='twd'?'NT$':'HK$';
+    return sym+n.toLocaleString('en-US');
+  };
+  window.bbCNYFmt=function(cny){
+    return '¥'+Math.round(Number(cny)).toLocaleString('en-US');
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    var nodes=document.querySelectorAll('.bb-c');
+    for(var i=0;i<nodes.length;i++){nodes[i].textContent=window.bbMoney(nodes[i].getAttribute('data-cny'));}
+    var btns=document.querySelectorAll('.bb-ccy-btn');
+    for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j].getAttribute('data-c')===window.BB_CCY);}
+    var bar=document.getElementById('bbCcyBar');
+    if(bar){bar.addEventListener('click',function(e){
+      var b=e.target.closest('.bb-ccy-btn');if(!b)return;
+      var nc=b.getAttribute('data-c');if(nc===window.BB_CCY)return;
+      localStorage.setItem('bb_ccy',nc);location.reload();
+    });}
+  });
+})();
+</script>
+
 </head>
 <body>
   <div class="page-frame">
@@ -62,76 +100,89 @@
       <div class="brand-name">BUFFALO BOXING</div>
       <div class="brand-series">Darwin Custom Series</div>
     </div>
+<div class="bb-ccy" id="bbCcyBar">
+      <button type="button" class="bb-ccy-btn" data-c="twd">台幣 TWD</button>
+      <button type="button" class="bb-ccy-btn" data-c="hkd">港幣 HKD</button>
+    </div>
 
-    <div class="page-title">套装方案汇总</div>
-    <div class="page-sub" id="pageSub">核对各件配置，确认后一键复制发送给客服</div>
+
+    <div class="page-title">套裝方案彙總</div>
+    <div class="page-sub" id="pageSub">覈對各件配置，確認後一鍵複製發送給客服</div>
 
     <div id="itemsWrap"></div>
 
     <div class="notice-box" id="noticeBox"></div>
 
     <div class="final-total">
-      <div class="ft">Suit Total · 套装自动价合计</div>
+      <div class="ft">Suit Total · 套裝自動價合計</div>
       <div class="fn" id="grandTotal">--</div>
-      <div class="fh">刺绣、特殊皮扩展等单独报价项不计入此合计</div>
+      <div class="fh">刺繡、特殊皮擴展等單獨報價項不計入此合計</div>
     </div>
 
     <div class="main-actions">
-      <button class="act-btn restart" id="restartBtn" type="button">重新选择</button>
-      <button class="act-btn copy-all" id="copyAllBtn" type="button">复制全部方案</button>
+      <button class="act-btn restart" id="restartBtn" type="button">重新選擇</button>
+      <button class="act-btn copy-all" id="copyAllBtn" type="button">複製全部方案</button>
     </div>
 
-    <div class="policy-note">国内所有地区顺丰包邮；下单后约一个月交付，工期不随件数叠加，无付费加急；定制产品非质量问题不退不换。</div>
+    <div class="policy-note">運費已包含在內，無任何額外費用；下單後約 5–7 週交付，工期不隨件數疊加，無付費加急；定製產品非質量問題不退不換。</div>
+<div class="bb-brand-footer">
+      <div class="bb-slogan">CRAFT IS HUMAN</div>
+      <div class="bb-sub">BUFFALO BOXING</div>
+    </div>
+
+<div class="bb-pay-note">
+      <div class="bb-pay-title">付款方式說明</div>
+      若您可透過支付寶直接以人民幣付款，或於淘寶下單，即以本頁顯示價格結算，不另收費用；若您選擇透過 PayPal 以港幣或台幣付款，將加收總價 5% 之手續費。
+    </div>
+
   </div>
 
   <script>
     /* ===== 公共常量 ===== */
     const COLOR_NAME = {
-      '#FFFFFF':'纯白','#F5F0EB':'奶昔白','#9D5F3B':'金棕','#746148':'大象灰','#1E2E44':'午夜蓝',
-      '#000000':'黑色','#80412D':'焦糖棕','#3FBF72':'漫画绿','#B3A59A':'风衣灰','#F27D3B':'橙色','#F27D3C':'橙色',
-      '#F2C12E':'太阳黄','#F9E77F':'小鸡黄','#404234':'橄榄绿','#BDE0F2':'微风蓝','#A0E7E5':'tiffany蓝',
-      '#0D32C4':'克莱因蓝','#91A3B1':'亚麻蓝','#C0A086':'马拉茶色','#8C8969':'鼠尾草绿','#808080':'积雨云灰',
-      '#BE3033':'大红','#EEB9C9':'樱花粉','#DF6981':'蔷薇粉','#E4A3BB':'花瓣粉','#6A2A30':'酒红',
-      '#FFD700':'柠檬黄','#C6AEA6':'杏色','#294162':'深邃蓝','#C0C0C0':'海鸥灰','#402D2D':'深咖',
+      '#FFFFFF':'純白','#F5F0EB':'奶昔白','#9D5F3B':'金棕','#746148':'大象灰','#1E2E44':'午夜藍',
+      '#000000':'黑色','#80412D':'焦糖棕','#3FBF72':'漫畫綠','#B3A59A':'風衣灰','#F27D3C':'橙色',
+      '#F2C12E':'太陽黃','#F9E77F':'小雞黃','#404234':'橄欖綠','#BDE0F2':'微風藍','#A0E7E5':'tiffany藍',
+      '#0D32C4':'克萊因藍','#91A3B1':'亞麻藍','#C0A086':'馬拉茶色','#8C8969':'鼠尾草綠','#808080':'積雨雲灰',
+      '#BE3033':'大紅','#EEB9C9':'櫻花粉','#DF6981':'薔薇粉','#E4A3BB':'花瓣粉','#6A2A30':'酒紅',
+      '#FFD700':'檸檬黃','#C6AEA6':'杏色','#294162':'深邃藍','#C0C0C0':'海鷗灰','#402D2D':'深咖',
       '#452E22':'野牛皮'
     };
-    const GLOVE_AREA = {1:'手背正面',2:'正面手腕',3:'手心主体',4:'拇指外侧上部',5:'拇指外侧下部',6:'拇指内侧',7:'手掌侧条',8:'包边'};
+    const GLOVE_AREA = {1:'手背正面',2:'正面手腕',3:'手心主體',4:'拇指外側上部',5:'拇指外側下部',6:'拇指內側',7:'手掌側條',8:'包邊'};
     const HEAD_ZONE = {
-      split: {1:'左边',2:'右边',3:'左耳耳朵条',4:'左耳',5:'右耳耳朵条',6:'右耳',7:'包边'},
-      triple: {1:'中间',2:'两侧',3:'耳朵条',4:'耳朵',5:'包边'}
+      split: {1:'左邊',2:'右邊',3:'左耳耳朵條',4:'左耳',5:'右耳耳朵條',6:'右耳',7:'包邊'},
+      triple: {1:'中間',2:'兩側',3:'耳朵條',4:'耳朵',5:'包邊'}
     };
-    const GLOVE_POS = {wristLeftLeft:'左手手腕内侧·左侧',wristLeftRight:'左手手腕内侧·右侧',wristRightLeft:'右手手腕内侧·左侧',wristRightRight:'右手手腕内侧·右侧'};
-    const HEAD_SMALL_POS = {leftEar:'左耳',rightEar:'右耳',foreLeft:'额头左侧',foreRight:'额头右侧',other:'其它区域'};
-    const GROIN_ZONE = {1:'左侧',2:'右侧',3:'左侧包边',4:'右侧包边',5:'系带左侧',6:'系带右侧'};
-    const TYPE_LABEL = {glove:'拳套', head:'护头', groin:'护裆'};
+    const GLOVE_POS = {wristLeftLeft:'左手手腕內側·左側',wristLeftRight:'左手手腕內側·右側',wristRightLeft:'右手手腕內側·左側',wristRightRight:'右手手腕內側·右側'};
+    const HEAD_SMALL_POS = {leftEar:'左耳',rightEar:'右耳',foreLeft:'額頭左側',foreRight:'額頭右側',other:'其它區域'};
+    const GROIN_ZONE = {1:'左側',2:'右側',3:'左側包邊',4:'右側包邊',5:'繫帶左側',6:'繫帶右側'};
+    const TYPE_LABEL = {glove:'拳套', head:'護頭', groin:'護襠'};
     const TYPE_RESULT = {glove:'g5.result.html', head:'h6.head-result.html', groin:'c5.groin-result.html'};
 
-    const printText = v => ({gold:'烫金',silver:'烫银',original:'原色烫印'}[v] || v);
-    const engFontText = v => v === 'cursive' ? '花体' : '正体';
-    const chFontText = v => v === 'song' ? '宋体' : '手写体';
-    const mixedFontText = v => v === 'cursive' ? '花体/手写体' : '正字体/宋体';
-    const stitchText = v => v === 'inner' ? '内缝' : '外缝';
+    const printText = v => ({gold:'燙金',silver:'燙銀',original:'原色燙印'}[v] || v);
+    const engFontText = v => v === 'cursive' ? '花體' : '正體';
+    const chFontText = v => v === 'song' ? '宋體' : '手寫體';
+    const mixedFontText = v => v === 'cursive' ? '花體/手寫體' : '正字體/宋體';
+    const stitchText = v => v === 'inner' ? '內縫' : '外縫';
     const cname = hex => COLOR_NAME[hex] || hex;
     const swatch = hex => `<span class="color-swatch" style="background:${hex};"></span>`;
+    const WILD_COLOR = '#452E22';
 
-    /* ===== 读取套装与各件数据 ===== */
+    /* ===== 讀取套裝與各件數據 ===== */
     let suit;
     try { suit = JSON.parse(localStorage.getItem('bb_suit')); } catch (e) { suit = null; }
     if (!suit || !Array.isArray(suit.items) || !suit.items.length) {
-      alert('未找到套装数据，请先选择产品');
+      alert('未找到套裝數據，請先選擇產品');
       window.location.href = 'index.html';
     }
-    function readItem(i){
+    function readItem(i) {
       const pfx = 'bb_' + i + '_';
       const get = k => localStorage.getItem(pfx + k);
       const parse = (k,d) => { try { return JSON.parse(get(k)) || d; } catch (e) { return d; } };
       return {
         type: suit.items[i].type,
-        size: get('size'),
-        height: get('height'),
-        weight: get('weight'),
-        waist: get('waist'),
-        leather: get('leatherType') || '未选择',
+        size: get('size'), height: get('height'), weight: get('weight'), waist: get('waist'),
+        leather: get('leatherType') || '未選擇',
         mode: get('mode') || 'triple',
         basePrice: parseInt(get('basePrice'),10) || 0,
         colorExtra: parseInt(get('colorExtra'),10) || 0,
@@ -140,330 +191,345 @@
         opt: parse('customOptions', {})
       };
     }
-    /* ===== HTML 辅助 ===== */
-    const line = (k,v) => `<div class="line"><span class="k">${k}</span><span class="v">${v}</span></div>`;
-    const subTitle = t => `<div class="sub-title">${t}</div>`;
-    const colorLine = (k,v) => `<div class="color-line"><span>${k}</span><span>${v}</span></div>`;
-    const detail = s => `<div class="detail">${s}</div>`;
 
-    /* ===== 拳套渲染 ===== */
-    function gloveLogo(o){
-      const lt = o.logoType || 'original';
-      if (lt === 'text') {
-        const tc = o.textContent || 'brand';
-        if (tc === 'custom') {
-          let s = `文字 Logo（正面手腕）· 自定义文字「${o.textLogoCustom}」· ${mixedFontText(o.textLogoFont)} · ${printText(o.textPrint)}`;
-          if (/[一-龥]/.test(o.textLogoCustom || '')) s += '（汉字铜模 ¥30）';
-          return s;
-        }
-        return `文字 Logo（正面手腕）· 品牌文字 · ${printText(o.textPrint)}`;
-      }
-      if (lt === 'colored') return `其他颜色 Logo · ${cname(o.coloredLogo)} · ${stitchText(o.logoStitch)}`;
-      if (lt === 'none') return '无 Logo';
-      if (lt === 'embroidery') return '刺绣 Logo · 联系客服单独报价';
-      return `原色 Logo · ${stitchText(o.logoStitch)}`;
-    }
-    function buildGlove(d){
-      const o = d.opt;
-      const html = [];
-      const text = [];
-      const notices = [];
+    /* ===== 塊模型（屏幕與複製同源） ===== */
+    const kv = (k,v) => ({ b:'kv', k, v });
+    const sub = t => ({ b:'sub', t });
+    const color = (no,name,hex) => ({ b:'color', no, name, hex });
+    const detail = (t,fee,quote) => ({ b:'detail', t, fee:fee||0, quote:!!quote });
 
-      html.push(line('拳套尺寸', d.size ? d.size + ' oz' : '未选择'));
-      html.push(line('皮革类型', d.leather));
-      text.push('拳套尺寸：' + (d.size ? d.size + ' oz' : '未选择'));
-      text.push('皮革类型：' + d.leather);
-
-      html.push(subTitle('各区域配色'));
-      text.push('各区域配色：');
-      for (let i = 1; i <= 8; i++) {
-        const hex = d.areaColors[i];
-        if (hex) { html.push(colorLine(i + '号 · ' + GLOVE_AREA[i], swatch(hex) + cname(hex))); text.push(`  ${i}号 ${GLOVE_AREA[i]}：${cname(hex)}`); }
-        else html.push(colorLine(i + '号 · ' + GLOVE_AREA[i], '<span style="color:#ccc;">未选择</span>'));
-      }
-
-      html.push(subTitle('Logo 配置'));
-      html.push(detail(gloveLogo(o)));
-      text.push('Logo 配置：');
-      text.push('  ' + gloveLogo(o));
-
-      html.push(subTitle('手腕内侧印字'));
-      text.push('手腕内侧印字：');
-      ['left','right'].forEach(side => {
-        const lab = side === 'left' ? '左手' : '右手';
-        let s;
-        if (o[side + 'Eng']) s = `${lab}：英文/数字「${o[side+'Eng']}」· ${engFontText(o[side+'EngFont'])} · ${printText(o[side+'Print'])}`;
-        else if (o[side + 'Ch']) s = `${lab}：汉字「${o[side+'Ch']}」· ${chFontText(o[side+'ChFont'])} · ${printText(o[side+'Print'])}（铜模 ¥30）`;
-        else s = `${lab}：未定制`;
-        html.push(detail(s)); text.push('  ' + s);
-      });
-
-      html.push(subTitle('小图案'));
-      text.push('小图案：');
-      const sp = Array.isArray(o.smallPatterns) ? o.smallPatterns : [];
-      if (sp.length) {
-        sp.forEach((it, idx) => {
-          let s;
-          if (it.craft === 'embroidery') {
-            s = `小图案 ${idx+1}：刺绣（${GLOVE_POS[it.pos]||it.pos}，¥100–300 联系客服，不计入自动总价）`;
-            notices.push('拳套小图案 ' + (idx+1) + ' 刺绣：' + (GLOVE_POS[it.pos]||it.pos) + '，¥100–300 按图案报价');
+    function renderBlocks(blocks) {
+      const html=[], text=[], feeSumArr=[0];
+      blocks.forEach(x => {
+        if (x.b === 'kv') {
+          html.push(`<div class="line"><span class="k">${x.k}</span><span class="v">${x.v}</span></div>`);
+          text.push(x.k + '：' + x.v);
+        } else if (x.b === 'sub') {
+          html.push(`<div class="sub-title">${x.t}</div>`);
+          text.push(x.t);
+        } else if (x.b === 'color') {
+          if (x.hex) {
+            html.push(`<div class="color-line"><span>${x.no}號 · ${x.name}</span><span>${swatch(x.hex)}${cname(x.hex)}</span></div>`);
+            text.push(`  ${x.no}號 ${x.name}：${cname(x.hex)}`);
           } else {
-            s = `小图案 ${idx+1}：烫印（${GLOVE_POS[it.pos]||it.pos}，${printText(it.print)}，+¥30）`;
+            html.push(`<div class="color-line"><span>${x.no}號 · ${x.name}</span><span style="color:#ccc;">未選擇</span></div>`);
           }
-          html.push(detail(s)); text.push('  ' + s);
-        });
-      } else { html.push(detail('未添加小图案')); text.push('  未添加'); }
-
-      const handS = o.handEmbroidery === 'yes'
-        ? '已添加手背刺绣（¥100–300，提供图案联系客服，不计入自动总价）'
-        : '不添加';
-      html.push(subTitle('手背刺绣'));
-      html.push(detail(handS));
-      text.push('手背刺绣：' + handS);
-      if (o.handEmbroidery === 'yes') notices.push('拳套手背刺绣：¥100–300 按图案报价');
-
-      if ((o.logoType === 'embroidery')) notices.push('拳套刺绣 Logo：按图案复杂度单独报价');
-      if (/鲨鱼|鳄鱼|鸵鸟|蜥蜴/.test(d.leather)) notices.push('拳套稀有皮「' + d.leather + '」：最终皮料与价格以客服核对为准');
-
-      html.push(line('基础价格', '¥' + d.basePrice));
-      html.push(line('配色额外费用', '¥' + d.colorExtra));
-      html.push(line('定制额外费用', '¥' + d.customExtra));
-      const total = d.basePrice + d.colorExtra + d.customExtra;
-      text.push('费用：基础 ¥' + d.basePrice + ' + 配色 ¥' + d.colorExtra + ' + 定制 ¥' + d.customExtra);
-      text.push('本件小计（不含刺绣单独报价）：¥' + total);
-      return { html: html.join(''), text: text.join('\n'), total, notices };
-    }
-    /* ===== 护头渲染 ===== */
-    function headLogo(o){
-      const lt = o.logoType;
-      if (lt === 'text') {
-        const tc = o.textContent || 'brand';
-        if (tc === 'custom') {
-          let s = `文字 Logo（正中间）· 自定义文字「${o.textLogoCustom}」· ${mixedFontText(o.textLogoFont)} · ${printText(o.textPrint)}`;
-          if (/[一-龥]/.test(o.textLogoCustom || '')) s += '（汉字铜模 ¥30）';
-          return s;
+        } else {
+          const tail = x.fee ? `（+${bbMoney(x.fee)}）` : '';
+          html.push(`<div class="detail${x.quote?' quote':''}">${x.t}${tail}</div>`);
+          text.push('  ' + x.t + tail);
+          if (x.fee) feeSumArr[0] += x.fee;
         }
-        return `文字 Logo（正中间）· 品牌文字 · ${printText(o.textPrint)}`;
-      }
-      if (lt === 'colored') return `其他颜色 Logo · ${cname(o.coloredLogo)}`;
-      if (lt === 'none') return '无 Logo';
-      if (lt === 'embroidery') return '刺绣 Logo · 联系客服单独报价';
-      return '原色 Logo · 外缝';
-    }
-    function headSmallPatterns(o){
-      const norm = it => ({ pos: it.pos || 'leftEar', note: it.note || '', craft: it.craft || 'hot', print: it.print || 'gold' });
-      if (Array.isArray(o.smallPatterns)) return o.smallPatterns.map(norm);
-      if (o.smallPattern === 'yes') return [norm({ pos: o.smallPos, note: o.smallNote })];
-      return [];
-    }
-    function buildHead(d){
-      const o = d.opt;
-      const html = [];
-      const text = [];
-      const notices = [];
-      const layerCount = d.mode === 'split' ? 7 : 5;
-
-      html.push(line('头围尺寸', d.size ? d.size + ' cm' : '未选择'));
-      html.push(line('皮革类型', d.leather));
-      html.push(line('拼色方式', d.mode === 'split' ? '双拼（左右对拼）' : '三拼（中间与两侧）'));
-      text.push('头围尺寸：' + (d.size ? d.size + ' cm' : '未选择'));
-      text.push('皮革类型：' + d.leather);
-      text.push('拼色方式：' + (d.mode === 'split' ? '双拼（左右对拼）' : '三拼（中间与两侧）'));
-
-      html.push(subTitle('各区域配色'));
-      text.push('各区域配色：');
-      for (let i = 1; i <= layerCount; i++) {
-        const hex = d.areaColors[i];
-        if (hex) { html.push(colorLine(i + '号 · ' + HEAD_ZONE[d.mode][i], swatch(hex) + cname(hex))); text.push(`  ${i}号 ${HEAD_ZONE[d.mode][i]}：${cname(hex)}`); }
-        else html.push(colorLine(i + '号 · ' + HEAD_ZONE[d.mode][i], '<span style="color:#ccc;">未选择</span>'));
-      }
-
-      html.push(subTitle('Logo 与烫印'));
-      html.push(detail(headLogo(o)));
-      text.push('Logo 与烫印：');
-      text.push('  ' + headLogo(o));
-      ['left','right'].forEach(side => {
-        const lab = side === 'left' ? '左耳' : '右耳';
-        let s;
-        if (o[side + 'Eng']) s = `${lab}：英文/数字「${o[side+'Eng']}」· ${engFontText(o[side+'EngFont'])} · ${printText(o[side+'Print'])}`;
-        else if (o[side + 'Ch']) s = `${lab}：汉字「${o[side+'Ch']}」· ${chFontText(o[side+'ChFont'])} · ${printText(o[side+'Print'])}（铜模 ¥30）`;
-        else s = `${lab}：未烫印`;
-        html.push(detail(s)); text.push('  ' + s);
       });
-
-      html.push(subTitle('其他定制'));
-      text.push('其他定制：');
-      const repS = o.logoReplace === 'yes' ? '已选择（+¥70）' : '未选择';
-      html.push(detail('Logo 替换：' + repS));
-      text.push('  Logo 替换：' + repS);
-      const sp = headSmallPatterns(o);
-      if (sp.length) {
-        sp.forEach((it, idx) => {
-          let s;
-          if (it.craft === 'embroidery') {
-            s = `小图案 ${idx+1}：刺绣（${HEAD_SMALL_POS[it.pos]||it.pos}，¥100–300 联系客服，不计入自动总价）`;
-            notices.push('护头小图案 ' + (idx+1) + ' 刺绣：' + (HEAD_SMALL_POS[it.pos]||it.pos) + '，¥100–300 按图案报价');
-          } else {
-            s = `小图案 ${idx+1}：烫印（${HEAD_SMALL_POS[it.pos]||it.pos}，${printText(it.print)}，+¥30）`;
-          }
-          if (it.pos === 'other' && it.note) s += '，备注「' + it.note + '」';
-          html.push(detail(s)); text.push('  ' + s);
-        });
-      } else { html.push(detail('小图案：未添加')); text.push('  小图案：未添加'); }
-
-      html.push(line('基础价格', '¥' + d.basePrice));
-      html.push(line('配色额外费用', '¥' + d.colorExtra));
-      html.push(line('定制额外费用', '¥' + d.customExtra));
-      const total = d.basePrice + d.colorExtra + d.customExtra;
-      text.push('费用：基础 ¥' + d.basePrice + ' + 配色 ¥' + d.colorExtra + ' + 定制 ¥' + d.customExtra);
-      text.push('本件小计（不含刺绣单独报价）：¥' + total);
-
-      if (o.logoType === 'embroidery') notices.push('护头刺绣 Logo：按图案复杂度单独报价');
-      if (/鲨鱼|鳄鱼|鸵鸟|蜥蜴/.test(d.leather)) notices.push('护头稀有皮「' + d.leather + '」：最终皮料与价格以客服核对为准');
-      return { html: html.join(''), text: text.join('\n'), total, notices };
+      return { html:html.join(''), text:text.join('\n'), feeSum:feeSumArr[0] };
     }
 
-    /* ===== 护裆渲染 ===== */
-    function buildGroin(d){
-      const html = [];
-      const text = [];
-      const notices = [];
-
-      html.push(line('身高', d.height ? d.height + ' cm' : '未选择'));
-      html.push(line('体重', d.weight ? d.weight + ' kg' : '未选择'));
-      html.push(line('腰围', d.waist ? d.waist + ' cm' : '未选择'));
-      html.push(line('皮革类型', d.leather));
-      text.push('身高：' + (d.height ? d.height + ' cm' : '未选择'));
-      text.push('体重：' + (d.weight ? d.weight + ' kg' : '未选择'));
-      text.push('腰围：' + (d.waist ? d.waist + ' cm' : '未选择'));
-      text.push('皮革类型：' + d.leather);
-
-      html.push(subTitle('各区域配色'));
-      text.push('各区域配色：');
-      for (let i = 1; i <= 6; i++) {
-        const hex = d.areaColors[i];
-        if (hex) { html.push(colorLine(i + '号 · ' + GROIN_ZONE[i], swatch(hex) + cname(hex))); text.push(`  ${i}号 ${GROIN_ZONE[i]}：${cname(hex)}`); }
-        else html.push(colorLine(i + '号 · ' + GROIN_ZONE[i], '<span style="color:#ccc;">未选择</span>'));
+    /* ===== 拳套 Logo 行（兼容新按手 + 舊扁平） ===== */
+    function defaultGloveLogo() {
+      return { logoType:'original', textContent:'brand', textLogoCustom:'', textLogoFont:'normal',
+        textPrint:'gold', coloredLogo:'#FFFFFF', logoStitch:'outer', logoReplace:'no', logoPattern:'1' };
+    }
+    const gPatternNo = v => v === '2' ? '2' : '1';
+    const gPatternLabel = v => '自有圖案' + gPatternNo(v);
+    function oneGloveLogo(c, head) {
+      const rows=[];
+      if (head) rows.push({ b:'detail', t:head, head:true });
+      if (c.logoType === 'text') {
+        if ((c.textContent||'brand') === 'custom')
+          rows.push(detail(`文字 Logo（正面手腕）· 自定義文字「${c.textLogoCustom}」· ${mixedFontText(c.textLogoFont)} · ${printText(c.textPrint)}`,
+            /[一-龥]/.test(c.textLogoCustom||'') ? 30 : 0));
+        else rows.push(detail(`文字 Logo（正面手腕）· 品牌文字 · ${printText(c.textPrint)}`));
+      } else if (c.logoType === 'colored') {
+        rows.push(detail(`其他顏色 Logo · ${cname(c.coloredLogo)} · ${stitchText(c.logoStitch)}`,
+          gloveUsedHex.has(c.coloredLogo) ? 0 : 50));
+      } else if (c.logoType === 'none') {
+        rows.push(detail('無 Logo'));
+      } else if (c.logoType === 'embroidery') {
+        rows.push(detail('刺繡 Logo · 刺繡需跟客服覈對方案，單獨報價，不計入自動總價',0,true));
+      } else {
+        rows.push(detail(`原色 Logo · ${stitchText(c.logoStitch)}`));
       }
-
-      const o = d.opt || {};
-      html.push(subTitle('Logo 与图案'));
-      text.push('Logo 与图案：');
-      const GROIN_LOGO_LABEL = { original:'原色 Logo（外缝）', colored:'其他颜色 Logo（外缝）', none:'无 Logo', embroidery:'刺绣 Logo' };
-      const lt = o.logoType || 'original';
-      let mainS = GROIN_LOGO_LABEL[lt] || lt;
-      if (lt === 'colored') mainS += ' · ' + cname(o.coloredLogo);
-      if (lt === 'embroidery') { mainS += '（单独报价，不计自动价）'; notices.push('护裆刺绣 Logo：按图案复杂度单独报价'); }
-      html.push(detail('Logo 款式：' + mainS)); text.push('  Logo 款式：' + mainS);
-      if (lt === 'original' || lt === 'colored') {
-        const repS = o.logoReplace === 'yes' ? '替换为自有图案（+¥70）' : '保留品牌 Logo';
-        html.push(detail('图案来源：' + repS)); text.push('  图案来源：' + repS);
+      if (c.logoType === 'original' || c.logoType === 'colored') {
+        if (c.logoReplace === 'yes') rows.push(detail(`圖案來源 · 替換爲自有圖案${gPatternNo(c.logoPattern)}（需提供線稿圖）`));
+        else rows.push(detail('圖案來源 · 保留品牌 Logo'));
       }
-      const gp = o.groinPatterns || {};
-      [['frontLeft','正面左侧'],['frontRight','正面右侧']].forEach(([key,nm]) => {
-        const it = gp[key];
-        let s;
-        if (!it || !it.craft || it.craft === 'none') s = nm + '：不添加';
-        else if (it.craft === 'hot') s = nm + '：烫印（' + printText(it.print) + '，+¥30）';
-        else { s = nm + '：刺绣（¥100–300 联系客服，不计自动价）'; notices.push('护裆' + nm + '刺绣：按图案报价'); }
-        html.push(detail(s)); text.push('  ' + s);
+      return rows;
+    }
+    let gloveUsedHex = new Set();
+    function gloveReplaceNames(o, l, r) {
+      const names=new Set();
+      const hands=o.logoMode==='same'||!o.logoMode?[l]:[l,r];
+      hands.forEach(c=>{
+        if((c.logoType==='original'||c.logoType==='colored')&&c.logoReplace==='yes')
+          names.add(gPatternNo(c.logoPattern));
       });
-
-      html.push(line('基础价格', '¥' + d.basePrice));
-      html.push(line('配色额外费用', '¥' + d.colorExtra));
-      html.push(line('定制额外费用', '¥' + d.customExtra));
-      const total = d.basePrice + d.colorExtra + d.customExtra;
-      text.push('费用：基础 ¥' + d.basePrice + ' + 配色 ¥' + d.colorExtra + ' + 定制 ¥' + d.customExtra);
-      text.push('本件小计（不含刺绣单独报价）：¥' + total);
-      return { html: html.join(''), text: text.join('\n'), total, notices };
+      return names;
+    }
+    function gloveLogoBlocks(o) {
+      let mode = o.logoMode, l, r;
+      if (mode) {
+        l = Object.assign(defaultGloveLogo(), o.logoL||{});
+        r = Object.assign(defaultGloveLogo(), o.logoR||{});
+        [l,r].forEach(c=>{ c.logoPattern=gPatternNo(c.logoPattern); });
+      }
+      else if (o.logoType) {
+        mode='same';
+        l = Object.assign(defaultGloveLogo(), {
+          logoType:o.logoType,textContent:o.textContent,textLogoCustom:o.textLogoCustom,
+          textLogoFont:o.textLogoFont,textPrint:o.textPrint,coloredLogo:o.coloredLogo,
+          logoStitch:o.logoStitch,logoReplace:o.logoReplace,logoPattern:gPatternNo(o.logoPattern)});
+        r = Object.assign(defaultGloveLogo(), l);
+      } else { mode='same'; l=defaultGloveLogo(); r=defaultGloveLogo(); }
+      const rows = mode === 'same' ? oneGloveLogo(l,'雙手（左右一致）')
+        : oneGloveLogo(l,'左手').concat(oneGloveLogo(r,'右手'));
+      const names=gloveReplaceNames(o,l,r);
+      if(names.size) rows.push(detail(`自有圖案銅模費（不同圖案 ${names.size} 個：${[...names].map(gPatternLabel).join('、')}）`,names.size*70));
+      return rows;
     }
 
-    /* ===== 主渲染循环 ===== */
-    if (suit) {
-    const wrap = document.getElementById('itemsWrap');
-    const allNotices = [];
-    const allText = [];
-    let grand = 0;
-    suit.items.forEach((it, i) => {
-      const d = readItem(i);
-      let r;
-      if (d.type === 'glove') r = buildGlove(d);
-      else if (d.type === 'groin') r = buildGroin(d);
-      else r = buildHead(d);
-      grand += r.total;
-      allNotices.push(...r.notices);
+    /* ===== 拳套配色額外費 ===== */
+    function gloveColorRows(d) {
+      const rows=[];
+      const a123=new Set(), a456=new Set();
+      const rareAnchor=d.areaColors[2];
+      const isRareZone=i => {
+        if (!/鯊魚皮|鱷魚皮|鴕鳥皮|蜥蜴皮/.test(d.leather)) return false;
+        if (i===2) return true;
+        if (i===5||i===7) return !!(rareAnchor && d.areaColors[i]===rareAnchor);
+        return false;
+      };
+      for (let i=1;i<=8;i++){
+        const col=d.areaColors[i];
+        if(!col||isRareZone(i)||col===WILD_COLOR) continue;
+        if(i<=3)a123.add(col); else a456.add(col);
+      }
+      const new456=new Set();
+      a456.forEach(c=>{ if(!a123.has(c))new456.add(c); });
+      const isW=d.leather.indexOf('野牛皮')!==-1;
+      const f123=isW?3:2, f456=isW?2:1;
+      const o123=Math.max(0,a123.size-f123), o456=Math.max(0,new456.size-f456);
+      if(o123) rows.push(detail(`1-3號區域額外顏色（超出免費 ${f123} 種，共超 ${o123} 種）`,o123*300));
+      if(o456) rows.push(detail(`4-8號區域額外新顏色（超出免費 ${f456} 種，共超 ${o456} 種）`,o456*150));
+      return rows;
+    }
 
-      const card = document.createElement('div');
-      card.className = 'item-card';
-      card.innerHTML =
-        `<div class="item-head"><span class="t">第 ${i+1} 件 · ${TYPE_LABEL[d.type]}</span><span class="sub">${d.leather}</span></div>` +
-        `<div class="item-body">${r.html}</div>` +
-        `<div class="item-subtotal"><span>本件小计</span><b>¥${r.total}</b></div>` +
+    /* ===== 拳套塊 ===== */
+    function gloveBlocks(d) {
+      gloveUsedHex=new Set(Object.values(d.areaColors).filter(Boolean));
+      const o=d.opt||{};
+      const blocks=[
+        kv('拳套尺寸', d.size ? d.size+' oz':'未選擇'),
+        kv('皮革類型', d.leather),
+        sub('各區域配色')
+      ];
+      for(let i=1;i<=8;i++) blocks.push(color(i,GLOVE_AREA[i],d.areaColors[i]));
+      gloveColorRows(d).forEach(r=>blocks.push(r));
+      blocks.push(sub('Logo 配置'));
+      gloveLogoBlocks(o).forEach(r=>blocks.push(r));
+      blocks.push(sub('手腕內側印字'));
+      ['left','right'].forEach(s=>{
+        const lab=s==='left'?'左手':'右手';
+        if(o[s+'Eng']) blocks.push(detail(`${lab}：英文/數字「${o[s+'Eng']}」· ${engFontText(o[s+'EngFont'])} · ${printText(o[s+'Print'])}`));
+        else if(o[s+'Ch']) blocks.push(detail(`${lab}：漢字「${o[s+'Ch']}」· ${chFontText(o[s+'ChFont'])} · ${printText(o[s+'Print'])}`,30));
+        else blocks.push(detail(`${lab}：未定製`));
+      });
+      blocks.push(sub('小圖案'));
+      const sp=Array.isArray(o.smallPatterns)?o.smallPatterns:[];
+      if(sp.length) sp.forEach((it,idx)=>{
+        if(it.craft==='embroidery') blocks.push(detail(`小圖案 ${idx+1}：刺繡（${GLOVE_POS[it.pos]||it.pos}）· 刺繡需跟客服覈對方案，${bbMoney(100)}–${bbMoney(300)}，不計入自動總價`,0,true));
+        else blocks.push(detail(`小圖案 ${idx+1}：燙印（${GLOVE_POS[it.pos]||it.pos}，${printText(it.print)}）`,30));
+      }); else blocks.push(detail('未添加小圖案'));
+      blocks.push(sub('手背刺繡'));
+      if(o.handEmbroidery==='yes') blocks.push(detail('已添加手背刺繡 · 刺繡需跟客服覈對方案，' + bbMoney(100) + '–' + bbMoney(300) + '，提供圖案，不計入自動總價',0,true));
+      else blocks.push(detail('不添加'));
+      blocks.push(kv('基礎價格',bbMoney(d.basePrice)), kv('配色額外費用',bbMoney(d.colorExtra)), kv('定製額外費用',bbMoney(d.customExtra)));
+      return blocks;
+    }
+
+    /* ===== 護頭塊 ===== */
+    function headBlocks(d) {
+      const o=d.opt||{}, layerCount=d.mode==='split'?7:5;
+      const blocks=[
+        kv('頭圍尺寸', d.size?d.size+' cm':'未選擇'),
+        kv('皮革類型', d.leather),
+        kv('拼色方式', d.mode==='split'?'雙拼（左右對拼）':'三拼（中間與兩側）'),
+        sub('各區域配色')
+      ];
+      for(let i=1;i<=layerCount;i++) blocks.push(color(i,HEAD_ZONE[d.mode][i],d.areaColors[i]));
+      // head color extra
+      const big=d.mode==='split'?[1,2,7]:[1,2,5];
+      const bigC=new Set(), smallC=new Set();
+      const rareAnchor=d.areaColors[1];
+      const isRareZone=i=>{
+        if(!/鯊魚皮|鱷魚皮|鴕鳥皮|蜥蜴皮/.test(d.leather)||d.mode!=='triple')return false;
+        if(i===1)return true;
+        if(i===3)return !!(rareAnchor&&d.areaColors[i]===rareAnchor);
+        return false;
+      };
+      for(let i=1;i<=layerCount;i++){
+        const c=d.areaColors[i];
+        if(!c||isRareZone(i)||c===WILD_COLOR)continue;
+        if(big.includes(i))bigC.add(c);else smallC.add(c);
+      }
+      const smallNew=new Set([...smallC].filter(c=>!bigC.has(c)));
+      const isW=d.leather.indexOf('野牛皮')!==-1;
+      const bf=isW?3:2, sf=isW?2:1;
+      const ob=Math.max(0,bigC.size-bf), os=Math.max(0,smallNew.size-sf);
+      if(ob)blocks.push(detail(`主區域額外顏色（超出免費 ${bf} 種，共超 ${ob} 種）`,ob*150));
+      if(os)blocks.push(detail(`次區域額外新顏色（超出免費 ${sf} 種，共超 ${os} 種）`,os*150));
+
+      blocks.push(sub('Logo 與燙印'));
+      if(o.logoType==='text'){
+        if((o.textContent||'brand')==='custom')
+          blocks.push(detail(`文字 Logo（正中間）· 自定義文字「${o.textLogoCustom}」· ${mixedFontText(o.textLogoFont)} · ${printText(o.textPrint)}`,
+            /[一-龥]/.test(o.textLogoCustom||'')?30:0));
+        else blocks.push(detail(`文字 Logo（正中間）· 品牌文字 · ${printText(o.textPrint)}`));
+      } else if(o.logoType==='colored') blocks.push(detail(`其他顏色 Logo · ${cname(o.coloredLogo)}`));
+      else if(o.logoType==='none') blocks.push(detail('無 Logo'));
+      else if(o.logoType==='embroidery') blocks.push(detail('刺繡 Logo · 刺繡需跟客服覈對方案，單獨報價，不計入自動總價',0,true));
+      else blocks.push(detail('原色 Logo · 外縫'));
+      ['left','right'].forEach(s=>{
+        const lab=s==='left'?'左耳':'右耳';
+        if(o[s+'Eng'])blocks.push(detail(`${lab}：英文/數字「${o[s+'Eng']}」· ${engFontText(o[s+'EngFont'])} · ${printText(o[s+'Print'])}`));
+        else if(o[s+'Ch'])blocks.push(detail(`${lab}：漢字「${o[s+'Ch']}」· ${chFontText(o[s+'ChFont'])} · ${printText(o[s+'Print'])}`,30));
+        else blocks.push(detail(`${lab}：未燙印`));
+      });
+      blocks.push(sub('其他定製'));
+      if(o.logoReplace==='yes')blocks.push(detail('Logo 替換 · 替換爲自有圖案（需提供線稿圖）',70));
+      else blocks.push(detail('Logo 替換 · 保留品牌 Logo'));
+      const norm=it=>({pos:it.pos||'leftEar',note:it.note||'',craft:it.craft||'hot',print:it.print||'gold'});
+      let sp=Array.isArray(o.smallPatterns)?o.smallPatterns.map(norm):
+        (o.smallPattern==='yes'?[norm({pos:o.smallPos,note:o.smallNote})]:[]);
+      if(sp.length)sp.forEach((it,idx)=>{
+        if(it.craft==='embroidery')blocks.push(detail(`小圖案 ${idx+1}：刺繡（${HEAD_SMALL_POS[it.pos]||it.pos}）· 刺繡需跟客服覈對方案，${bbMoney(100)}–${bbMoney(300)}，不計入自動總價`,0,true));
+        else{
+          let s=`小圖案 ${idx+1}：燙印（${HEAD_SMALL_POS[it.pos]||it.pos}，${printText(it.print)}）`;
+          if(it.pos==='other'&&it.note)s+=`，備註「${it.note}」`;
+          blocks.push(detail(s,30));
+        }
+      });else blocks.push(detail('小圖案：未添加'));
+      blocks.push(kv('基礎價格',bbMoney(d.basePrice)),kv('配色額外費用',bbMoney(d.colorExtra)),kv('定製額外費用',bbMoney(d.customExtra)));
+      return blocks;
+    }
+
+    /* ===== 護襠塊 ===== */
+    function groinBlocks(d) {
+      const o=d.opt||{};
+      const blocks=[
+        kv('身高', d.height?d.height+' cm':'未選擇'),
+        kv('體重', d.weight?d.weight+' kg':'未選擇'),
+        kv('腰圍', d.waist?d.waist+' cm':'未選擇'),
+        kv('皮革類型', d.leather),
+        sub('各區域配色')
+      ];
+      for(let i=1;i<=6;i++)blocks.push(color(i,GROIN_ZONE[i],d.areaColors[i]));
+      const usedC=new Set();
+      for(let i=1;i<=6;i++){const c=d.areaColors[i];if(c&&c!==WILD_COLOR)usedC.add(c);}
+      const isW=d.leather.indexOf('野牛皮')!==-1;
+      const quota=isW?3:2, ov=Math.max(0,usedC.size-quota);
+      if(ov)blocks.push(detail(`額外顏色（免費 ${quota} 種，共超 ${ov} 種）`,ov*150));
+
+      blocks.push(sub('Logo 與圖案'));
+      const lt=o.logoType||'original';
+      if(lt==='text')blocks.push(detail('Logo 款式：文字 Logo（外縫）'));
+      else if(lt==='colored'){
+        const usedHex=new Set(Object.values(d.areaColors).filter(Boolean));
+        blocks.push(detail(`Logo 款式：其他顏色 Logo · ${cname(o.coloredLogo)}`,usedHex.has(o.coloredLogo)?0:50));
+      } else if(lt==='none')blocks.push(detail('Logo 款式：無 Logo'));
+      else if(lt==='embroidery')blocks.push(detail('Logo 款式：刺繡 Logo · 刺繡需跟客服覈對方案，單獨報價，不計入自動總價',0,true));
+      else blocks.push(detail('Logo 款式：原色 Logo（外縫）'));
+      if(lt==='original'||lt==='colored'){
+        if(o.logoReplace==='yes')blocks.push(detail('圖案來源：替換爲自有圖案（需提供線稿圖）',70));
+        else blocks.push(detail('圖案來源：保留品牌 Logo'));
+      }
+      const gp=o.groinPatterns||{};
+      [['frontLeft','正面左側'],['frontRight','正面右側']].forEach(([key,nm])=>{
+        const it=gp[key];
+        if(!it||!it.craft||it.craft==='none')blocks.push(detail(nm+'：不添加'));
+        else if(it.craft==='hot')blocks.push(detail(nm+`：燙印 · ${printText(it.print)}`,30));
+        else blocks.push(detail(nm+'：刺繡 · 刺繡需跟客服覈對方案，' + bbMoney(100) + '–' + bbMoney(300) + '，不計入自動總價',0,true));
+      });
+      blocks.push(kv('基礎價格',bbMoney(d.basePrice)),kv('配色額外費用',bbMoney(d.colorExtra)),kv('定製額外費用',bbMoney(d.customExtra)));
+      return blocks;
+    }
+
+    /* ===== 主渲染循環 ===== */
+    const wrap=document.getElementById('itemsWrap');
+    const allNotices=[], allText=[];
+    let grand=0;
+    suit.items.forEach((it,i)=>{
+      const d=readItem(i);
+      const blocks=d.type==='glove'?gloveBlocks(d):d.type==='groin'?groinBlocks(d):headBlocks(d);
+      const r=renderBlocks(blocks);
+      const total=d.basePrice+d.colorExtra+d.customExtra;
+      grand+=total;
+      if(r.feeSum!==d.colorExtra+d.customExtra)
+        console.error('第'+(i+1)+'件對賬失敗：逐項',r.feeSum,'應爲',d.colorExtra+d.customExtra);
+      if(total!==d.basePrice+d.colorExtra+d.customExtra)console.error('總價對賬失敗');
+
+      // collect notices (quote/embroidery + rare leather)
+      blocks.forEach(x=>{ if(x.b==='detail'&&x.quote)allNotices.push(x.t); });
+      if(/鯊魚|鱷魚|鴕鳥|蜥蜴/.test(d.leather))allNotices.push(`「${d.leather}」最終皮料與價格以客服覈對爲準`);
+
+      const card=document.createElement('div');
+      card.className='item-card';
+      card.innerHTML=
+        `<div class="item-head"><span class="t">第 ${i+1} 件 · ${TYPE_LABEL[d.type]}</span><span class="sub">${d.leather}</span></div>`+
+        `<div class="item-body">${r.html}</div>`+
+        `<div class="item-subtotal"><span>本件小計</span><b>${bbMoney(total)}</b></div>`+
         `<div class="edit-link"><button class="edit-btn" type="button" data-edit="${i}">返回修改本件</button></div>`;
       wrap.appendChild(card);
-
-      allText.push('【第 ' + (i+1) + ' 件 · ' + TYPE_LABEL[d.type] + '】');
-      allText.push(r.text);
-      allText.push('');
+      allText.push('【第 '+(i+1)+' 件 · '+TYPE_LABEL[d.type]+'】');
+      allText.push(r.text); allText.push('');
     });
 
-    document.getElementById('grandTotal').textContent = '¥' + grand.toLocaleString();
-    document.getElementById('pageSub').textContent = '共 ' + suit.items.length + ' 件，套装自动价合计 ¥' + grand.toLocaleString();
+    document.getElementById('grandTotal').textContent=bbMoney(grand);
+    document.getElementById('pageSub').textContent='共 '+suit.items.length+' 件，套裝自動價合計 ' + bbMoney(grand);
 
-    const noticeBox = document.getElementById('noticeBox');
-    if (allNotices.length) {
-      noticeBox.innerHTML = '<div class="sub-title" style="margin-top:0;">单独报价 / 需客服核对项</div>' +
-        allNotices.map(n => `<div class="detail">· ${n}</div>`).join('');
-    } else {
-      noticeBox.style.display = 'none';
-    }
+    const noticeBox=document.getElementById('noticeBox');
+    if(allNotices.length){
+      noticeBox.innerHTML='<div class="sub-title" style="margin-top:0;">單獨報價 / 需客服覈對項</div>'+
+        allNotices.map(n=>`<div class="detail">· ${n}</div>`).join('');
+    } else noticeBox.style.display='none';
 
-    /* ===== 返回修改 ===== */
-    document.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.dataset.edit, 10);
-        suit.current = i;
-        localStorage.setItem('bb_suit', JSON.stringify(suit));
-        window.location.href = 'pages/' + TYPE_RESULT[suit.items[i].type];
+    document.querySelectorAll('.edit-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const i=parseInt(btn.dataset.edit,10);
+        suit.current=i;
+        localStorage.setItem('bb_suit',JSON.stringify(suit));
+        window.location.href='pages/'+TYPE_RESULT[suit.items[i].type];
       });
     });
 
-    /* ===== 复制全部 ===== */
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); alert('全部方案已复制，可直接发送给客服'); }
-      catch (e) { alert('复制失败，请手动复制'); }
+    function fallbackCopy(text){
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');alert('全部方案已複製，可直接發送給客服');}
+      catch(e){alert('複製失敗，請手動複製');}
       document.body.removeChild(ta);
     }
-    document.getElementById('copyAllBtn').onclick = () => {
-      const out = [];
-      out.push('BUFFALO BOXING · Darwin 系列套装定制方案（共 ' + suit.items.length + ' 件）');
+    document.getElementById('copyAllBtn').onclick=()=>{
+      const out=[];
+      out.push('BUFFALO BOXING · Darwin 系列套裝定製方案（共 '+suit.items.length+' 件）');
       out.push('════════════════════');
       out.push(allText.join('\n'));
       out.push('════════════════════');
-      out.push('套装自动价合计（不含刺绣、特殊皮扩展等单独报价）：¥' + grand);
-      if (allNotices.length) {
-        out.push('需客服核对 / 单独报价项：');
-        allNotices.forEach(n => out.push('· ' + n));
+      out.push('套裝自動價合計（不含刺繡、特殊皮擴展等單獨報價）：' + bbMoney(grand));
+      out.push('約等於 ' + window.bbCNYFmt(grand) + ' 人民幣');
+      if(allNotices.length){
+        out.push('需客服覈對 / 單獨報價項：');
+        allNotices.forEach(n=>out.push('· '+n));
       }
-      const text = out.join('\n');
-      if (navigator.clipboard && window.isSecureContext) {
+      const text=out.join('\n');
+      if(navigator.clipboard&&window.isSecureContext){
         navigator.clipboard.writeText(text).then(
-          () => alert('全部方案已复制，可直接发送给客服'),
-          () => fallbackCopy(text)
-        );
-      } else {
-        fallbackCopy(text);
-      }
+          ()=>alert('全部方案已複製，可直接發送給客服'),
+          ()=>fallbackCopy(text));
+      } else fallbackCopy(text);
     };
 
-    /* ===== 重新选择 ===== */
-    document.getElementById('restartBtn').onclick = () => {
-      window.location.href = 'index.html';
-    };
-    }
+    document.getElementById('restartBtn').onclick=()=>{ window.location.href='index.html'; };
   </script>
 </body>
 </html>
