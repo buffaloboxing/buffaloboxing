@@ -410,6 +410,7 @@
       const lines = [];
       lines.push('BUFFALO BOXING · Darwin 系列拳套定製方案');
       lines.push('────────────────────');
+      lines.push('拳套尺寸：' + (size ? size + ' oz' : '未選擇'));
       plan.forEach(s => {
         lines.push(TITLE_MAP[s.id]);
         s.rows.forEach(r => {
